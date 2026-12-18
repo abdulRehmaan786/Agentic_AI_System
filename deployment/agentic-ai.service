@@ -1,0 +1,16 @@
+[Unit]
+Description=Agentic AI Flask Application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/agentic-ai
+ExecStart=/home/ubuntu/agentic-ai/venv/bin/gunicorn --workers 2 --timeout 120 --bind 127.0.0.1:5000 app:app
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

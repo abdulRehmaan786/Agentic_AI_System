@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agentic AI Assistant</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0005;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .tools {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            background: #334155;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #64748b;
+            background: #0f172a;
+            color: white;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #0284c7;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #0f172a;
+            border-left: 5px solid #22c55e;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .tool {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Agentic AI Assistant</h1>
+
+    <p class="subtitle">
+        Cloud-Based Intelligent Task Automation System
+    </p>
+
+    <div class="tools">
+
+        <div class="card">
+            <h3>Calculator Tool</h3>
+            <p>Perform mathematical calculations.</p>
+            <small>Example: Multiply 25 by 8</small>
+        </div>
+
+        <div class="card">
+            <h3>Text Analysis Tool</h3>
+            <p>Count words and characters.</p>
+            <small>Example: Count words in Hello World</small>
+        </div>
+
+    </div>
+
+    <form method="POST">
+
+        <label>Enter your instruction:</label>
+
+        <textarea name="prompt"
+            placeholder="Ask the AI to perform a task..."
+            maxlength="2000"
+            required></textarea>
+
+        <button type="submit">
+            Execute AI Task
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+        <h3>AI Response</h3>
+        <p class="tool">Tool Used: {{ tool }}</p>
+        <p>{{ result }}</p>
+    </div>
+
+    {% endif %}
+
+    <footer>
+        System and Network Administration Project<br>
+        Powered by AWS EC2, Gemini AI, Flask and MySQL<br>
+        Developed by Abdul Rehman
+    </footer>
+
+</div>
+
+</body>
+</html>
